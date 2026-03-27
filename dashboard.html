@@ -252,7 +252,7 @@
   </main>
 
   <!-- Match Finding Modal -->
-  <div class="modal-overlay" id="matchModal">
+  <div class="modal-overlay hidden" id="matchModal">
     <div class="modal">
       <div class="match-finding" id="matchFinding">
         <div class="spinner"></div>
@@ -261,10 +261,11 @@
       </div>
       <div class="match-found hidden" id="matchFound">
         <div class="match-found-avatar" id="mfAvatar">🐉</div>
-        <h3>Match Found!</h3>
+        <h3>Match Found! 🎉</h3>
         <p class="muted">You matched with <strong id="mfName">User2468</strong></p>
-        <div class="match-tags" id="mfTags"></div>
-        <div class="btn-row" style="margin-top:16px">
+        <p class="match-pct" style="margin:8px 0"><i class="fa-solid fa-heart" style="color:#ef4444"></i> <span id="mfScore">94</span> compatibility</p>
+        <div class="match-tags" id="mfTags" style="justify-content:center;margin:10px 0"></div>
+        <div class="btn-row" style="margin-top:16px;justify-content:center">
           <button class="btn btn-outline" onclick="closeModal()">Skip</button>
           <button class="btn btn-primary" onclick="goToChat()">Start Chat 💬</button>
         </div>
