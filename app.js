@@ -37,12 +37,100 @@ function handleLogin(e) {
   setTimeout(() => window.location.href = 'dashboard.html', 800);
 }
 
+// ===== MOCK SOCIAL ACCOUNTS =====
+const mockGoogleAccounts = [
+  { name: 'Ravi Kumar', email: 'ravi.kumar@gmail.com', avatar: 'https://ui-avatars.com/api/?name=Ravi+Kumar&background=4285F4&color=fff&size=48' },
+  { name: 'Priya Sharma', email: 'priya.sharma@gmail.com', avatar: 'https://ui-avatars.com/api/?name=Priya+Sharma&background=EA4335&color=fff&size=48' },
+];
+const mockFacebookAccounts = [
+  { name: 'Arjun Reddy', email: 'arjun.reddy@gmail.com', avatar: 'https://ui-avatars.com/api/?name=Arjun+Reddy&background=1877F2&color=fff&size=48' },
+];
+
+let activeSocialProvider = 'google';
+
 function socialLogin(provider) {
-  // Mock social login
-  const user = { email: `user@campus.edu`, name: 'User' + Math.floor(1000 + Math.random()*9000), avatar: '🦊', branch: 'CSE', year: '2nd Year', rep: 120, interests: ['💻 Coding'], skills: ['Python'] };
+  activeSocialProvider = provider;
+  if (provider === 'google') {
+    renderAccountPicker('googleAccounts', mockGoogleAccounts, 'google');
+    document.getElementById('googleModal')?.classList.remove('hidden');
+  } else {
+    renderAccountPicker('facebookAccounts', mockFacebookAccounts, 'facebook');
+    document.getElementById('facebookModal')?.classList.remove('hidden');
+  }
+}
+
+function renderAccountPicker(containerId, accounts, provider) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = accounts.map((acc, i) => `
+    <div class="google-account-item" onclick="selectSocialAccount(${i}, '${provider}')">
+      <img src="${acc.avatar}" class="google-acc-avatar" alt="${acc.name}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(acc.name)}&background=6366f1&color=fff&size=48'"/>
+      <div class="google-acc-info">
+        <p class="google-acc-name">${acc.name}</p>
+        <p class="google-acc-email">${acc.email}</p>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
+    </div>
+  `).join('');
+}
+
+function selectSocialAccount(index, provider) {
+  const accounts = provider === 'google' ? mockGoogleAccounts : mockFacebookAccounts;
+  const acc = accounts[index];
+  closeGoogleModal();
+  closeFacebookModal();
+
+  // Show signing in state
+  showToast(`Signing in as ${acc.name}...`);
+
+  const user = {
+    email: acc.email,
+    name: 'User' + Math.floor(1000 + Math.random() * 9000),
+    realName: acc.name,
+    avatar: '🦊',
+    branch: 'CSE', year: '2nd Year', rep: 0,
+    interests: [], skills: [],
+    provider: provider
+  };
   saveUser(user);
-  showToast(`Signing in with ${provider === 'google' ? 'Google' : 'Facebook'}...`);
   setTimeout(() => window.location.href = 'signup.html', 900);
+}
+
+function closeGoogleModal() {
+  document.getElementById('googleModal')?.classList.add('hidden');
+}
+function closeFacebookModal() {
+  document.getElementById('facebookModal')?.classList.add('hidden');
+}
+
+function addGoogleAccount() {
+  closeGoogleModal();
+  document.getElementById('addAccountTitle').textContent = 'Add Google Account';
+  document.getElementById('addAccountModal')?.classList.remove('hidden');
+}
+function addFacebookAccount() {
+  closeFacebookModal();
+  document.getElementById('addAccountTitle').textContent = 'Add Facebook Account';
+  document.getElementById('addAccountModal')?.classList.remove('hidden');
+}
+function closeAddAccount() {
+  document.getElementById('addAccountModal')?.classList.add('hidden');
+}
+function confirmAddAccount() {
+  const name  = document.getElementById('addName')?.value.trim();
+  const email = document.getElementById('addEmail')?.value.trim();
+  if (!name || !email) return showToast('Please fill in both fields');
+
+  const newAcc = { name, email, avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=6366f1&color=fff&size=48` };
+  if (activeSocialProvider === 'google') mockGoogleAccounts.push(newAcc);
+  else mockFacebookAccounts.push(newAcc);
+
+  closeAddAccount();
+  showToast(`Account added! Signing in as ${name}...`);
+
+  const user = { email, name: 'User' + Math.floor(1000 + Math.random() * 9000), realName: name, avatar: '🦊', branch: 'CSE', year: '2nd Year', rep: 0, interests: [], skills: [], provider: activeSocialProvider };
+  saveUser(user);
+  setTimeout(() => window.location.href = 'signup.html', 1000);
 }
 
 function logout() {
@@ -207,20 +295,30 @@ let pendingMatch = null;
 function findMatch() {
   const modal = document.getElementById('matchModal');
   if (!modal) return;
+
+  // Reset state
+  const finding = document.getElementById('matchFinding');
+  const found   = document.getElementById('matchFound');
+  if (finding) finding.classList.remove('hidden');
+  if (found)   found.classList.add('hidden');
+
   modal.classList.remove('hidden');
-  document.getElementById('matchFinding')?.classList.remove('hidden');
-  document.getElementById('matchFound')?.classList.add('hidden');
 
   setTimeout(() => {
     const match = mockUsers[Math.floor(Math.random() * mockUsers.length)];
     pendingMatch = match;
-    document.getElementById('matchFinding')?.classList.add('hidden');
-    const mf = document.getElementById('matchFound');
-    if (mf) {
-      mf.classList.remove('hidden');
-      document.getElementById('mfAvatar').textContent = match.avatar;
-      document.getElementById('mfName').textContent = match.name;
-      document.getElementById('mfTags').innerHTML = match.interests.map(i => `<span class="tag active sm">${i}</span>`).join('');
+
+    if (finding) finding.classList.add('hidden');
+    if (found) {
+      found.classList.remove('hidden');
+      const mfAvatar = document.getElementById('mfAvatar');
+      const mfName   = document.getElementById('mfName');
+      const mfTags   = document.getElementById('mfTags');
+      const mfScore  = document.getElementById('mfScore');
+      if (mfAvatar) mfAvatar.textContent = match.avatar;
+      if (mfName)   mfName.textContent   = match.name;
+      if (mfTags)   mfTags.innerHTML     = match.interests.map(i => `<span class="tag active sm">${i}</span>`).join('');
+      if (mfScore)  mfScore.textContent  = match.match + '%';
     }
   }, 2000);
 }
