@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – CampusConnect</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="app-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon sm"><i class="fa-solid fa-user-secret"></i></div>
+      <span>CampusConnect</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+      <a href="#" class="nav-item" onclick="showSection('discover')"><i class="fa-solid fa-compass"></i><span>Discover</span></a>
+      <a href="chat.html" class="nav-item"><i class="fa-solid fa-comments"></i><span>Chats</span><span class="badge">3</span></a>
+      <a href="#" class="nav-item" onclick="showSection('profile')"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+      <a href="#" class="nav-item" onclick="showSection('leaderboard')"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-chip">
+        <span class="user-avatar-sm" id="sidebarAvatar">🦊</span>
+        <div>
+          <p class="user-anon-name" id="sidebarName">User1234</p>
+          <p class="user-rep"><i class="fa-solid fa-star" style="color:#f59e0b"></i> <span id="repScore">120</span> pts</p>
+        </div>
+      </div>
+      <button class="btn-icon" onclick="logout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </aside>
+
+  <!-- Mobile top bar -->
+  <header class="mobile-header">
+    <button class="btn-icon" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+    <span class="logo-text sm">CampusConnect</span>
+    <span class="user-avatar-sm" id="mobileAvatar">🦊</span>
+  </header>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <!-- HOME section -->
+    <section class="section active" id="sec-home">
+      <div class="section-header">
+        <div>
+          <h2>Hey, <span id="greetName">User1234</span> 👋</h2>
+          <p class="muted">Ready to connect with someone new today?</p>
+        </div>
+        <button class="btn btn-primary" onclick="findMatch()">
+          <i class="fa-solid fa-shuffle"></i> Find Match
+        </button>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <i class="fa-solid fa-comments stat-icon" style="color:#6366f1"></i>
+          <div>
+            <p class="stat-num" id="statChats">12</p>
+            <p class="stat-label">Chats</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-users stat-icon" style="color:#10b981"></i>
+          <div>
+            <p class="stat-num" id="statMatches">5</p>
+            <p class="stat-label">Matches</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-star stat-icon" style="color:#f59e0b"></i>
+          <div>
+            <p class="stat-num" id="statRep">120</p>
+            <p class="stat-label">Rep Score</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-fire stat-icon" style="color:#ef4444"></i>
+          <div>
+            <p class="stat-num" id="statStreak">3</p>
+            <p class="stat-label">Day Streak</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Match card -->
+      <div class="match-section">
+        <h3 class="section-title">Today's Suggested Match</h3>
+        <div class="match-card" id="matchCard">
+          <div class="match-avatar">🐼</div>
+          <div class="match-info">
+            <h4>User5678</h4>
+            <p class="muted">CSE • 2nd Year</p>
+            <div class="match-tags">
+              <span class="tag active sm">💻 Coding</span>
+              <span class="tag active sm">🤖 AI/ML</span>
+              <span class="tag active sm">Python</span>
+            </div>
+            <p class="match-score"><i class="fa-solid fa-heart" style="color:#ef4444"></i> 87% match</p>
+          </div>
+          <div class="match-actions">
+            <button class="btn btn-primary sm" onclick="startChat('User5678','🐼')">
+              <i class="fa-solid fa-comment"></i> Chat
+            </button>
+            <button class="btn btn-outline sm" onclick="skipMatch()">Skip</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active chats -->
+      <div class="recent-section">
+        <h3 class="section-title">Recent Chats</h3>
+        <div class="chat-list" id="recentChats">
+          <div class="chat-item" onclick="openChat('User9012','🦁')">
+            <span class="chat-avatar">🦁</span>
+            <div class="chat-preview">
+              <p class="chat-name">User9012</p>
+              <p class="chat-last muted">That hackathon sounds fun!</p>
+            </div>
+            <div class="chat-meta">
+              <span class="chat-time muted">2m</span>
+              <span class="badge">1</span>
+            </div>
+          </div>
+          <div class="chat-item" onclick="openChat('User3456','🐸')">
+            <span class="chat-avatar">🐸</span>
+            <div class="chat-preview">
+              <p class="chat-name">User3456</p>
+              <p class="chat-last muted">Which DSA sheet do you follow?</p>
+            </div>
+            <div class="chat-meta">
+              <span class="chat-time muted">1h</span>
+            </div>
+          </div>
+          <div class="chat-item" onclick="openChat('User7890','🦋')">
+            <span class="chat-avatar">🦋</span>
+            <div class="chat-preview">
+              <p class="chat-name">User7890</p>
+              <p class="chat-last muted">Let's collaborate on the project</p>
+            </div>
+            <div class="chat-meta">
+              <span class="chat-time muted">3h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCOVER section -->
+    <section class="section" id="sec-discover">
+      <div class="section-header">
+        <h2>Discover Students</h2>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <select class="filter-select" id="filterBranch" onchange="applyFilters()">
+          <option value="">All Branches</option>
+          <option>CSE</option><option>ECE</option><option>EEE</option>
+          <option>IT</option><option>AIDS</option><option>AIML</option>
+        </select>
+        <select class="filter-select" id="filterYear" onchange="applyFilters()">
+          <option value="">All Years</option>
+          <option>1st Year</option><option>2nd Year</option>
+          <option>3rd Year</option><option>4th Year</option>
+        </select>
+        <select class="filter-select" id="filterInterest" onchange="applyFilters()">
+          <option value="">All Interests</option>
+          <option>Coding</option><option>Music</option><option>Sports</option>
+          <option>AI/ML</option><option>Design</option><option>Gaming</option>
+        </select>
+      </div>
+
+      <div class="discover-grid" id="discoverGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- PROFILE section -->
+    <section class="section" id="sec-profile">
+      <div class="section-header">
+        <h2>My Profile</h2>
+        <button class="btn btn-outline sm" onclick="editProfile()"><i class="fa-solid fa-pen"></i> Edit</button>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">🦊</div>
+        <h3 id="profileName">User1234</h3>
+        <p class="muted" id="profileBranch">CSE • 2nd Year</p>
+        <div class="rep-badge"><i class="fa-solid fa-star"></i> <span id="profileRep">120</span> Reputation Points</div>
+
+        <div class="profile-tags" id="profileInterests">
+          <span class="tag active sm">💻 Coding</span>
+          <span class="tag active sm">🤖 AI/ML</span>
+          <span class="tag active sm">🚀 Startups</span>
+        </div>
+        <div class="profile-tags" id="profileSkills">
+          <span class="tag active sm">Python</span>
+          <span class="tag active sm">React</span>
+          <span class="tag active sm">ML</span>
+        </div>
+
+        <div class="profile-stats">
+          <div class="p-stat"><span id="ps1">12</span><label>Chats</label></div>
+          <div class="p-stat"><span id="ps2">5</span><label>Matches</label></div>
+          <div class="p-stat"><span id="ps3">3</span><label>Streak</label></div>
+        </div>
+      </div>
+
+      <!-- Time-limited chat toggle -->
+      <div class="setting-row">
+        <div>
+          <p class="setting-label">🕒 Time-limited chats</p>
+          <p class="muted sm">Auto-disconnect after 30 minutes</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="timeLimitToggle" checked/>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <p class="setting-label">🔔 Match notifications</p>
+          <p class="muted sm">Get notified when someone matches</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="notifToggle" checked/>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD section -->
+    <section class="section" id="sec-leaderboard">
+      <div class="section-header">
+        <h2>🏆 Leaderboard</h2>
+        <p class="muted">Top students by reputation score</p>
+      </div>
+      <div class="leaderboard-list" id="leaderboardList">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Match Finding Modal -->
+  <div class="modal-overlay" id="matchModal">
+    <div class="modal">
+      <div class="match-finding" id="matchFinding">
+        <div class="spinner"></div>
+        <h3>Finding your match...</h3>
+        <p class="muted">Looking for students with similar interests</p>
+      </div>
+      <div class="match-found hidden" id="matchFound">
+        <div class="match-found-avatar" id="mfAvatar">🐉</div>
+        <h3>Match Found!</h3>
+        <p class="muted">You matched with <strong id="mfName">User2468</strong></p>
+        <div class="match-tags" id="mfTags"></div>
+        <div class="btn-row" style="margin-top:16px">
+          <button class="btn btn-outline" onclick="closeModal()">Skip</button>
+          <button class="btn btn-primary" onclick="goToChat()">Start Chat 💬</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat – CampusConnect</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="app-body chat-body">
+
+  <div class="chat-layout">
+
+    <!-- Chat list panel -->
+    <aside class="chat-sidebar" id="chatSidebar">
+      <div class="chat-sidebar-header">
+        <a href="dashboard.html" class="btn-icon"><i class="fa-solid fa-arrow-left"></i></a>
+        <h3>Messages</h3>
+        <button class="btn-icon" onclick="findMatch()"><i class="fa-solid fa-plus"></i></button>
+      </div>
+
+      <div class="chat-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search chats..." oninput="searchChats(this.value)"/>
+      </div>
+
+      <div class="chat-list-panel" id="chatListPanel">
+        <!-- Populated by JS -->
+      </div>
+    </aside>
+
+    <!-- Chat window -->
+    <div class="chat-window" id="chatWindow">
+
+      <!-- Chat header -->
+      <div class="chat-header">
+        <button class="btn-icon mobile-only" onclick="showChatList()"><i class="fa-solid fa-arrow-left"></i></button>
+        <div class="chat-header-user">
+          <span class="chat-avatar lg" id="chatAvatar">🐼</span>
+          <div>
+            <p class="chat-name" id="chatName">User5678</p>
+            <p class="online-status"><span class="dot green"></span> Online</p>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <div class="timer-badge" id="timerBadge">
+            <i class="fa-solid fa-clock"></i> <span id="timerDisplay">30:00</span>
+          </div>
+          <button class="btn-icon" onclick="toggleReport()" title="Report"><i class="fa-solid fa-flag"></i></button>
+          <button class="btn-icon" onclick="blockUser()" title="Block"><i class="fa-solid fa-ban"></i></button>
+        </div>
+      </div>
+
+      <!-- Icebreaker banner -->
+      <div class="icebreaker-banner" id="icebreakerBanner">
+        <div class="icebreaker-content">
+          <span class="ice-emoji">❄️</span>
+          <div>
+            <p class="ice-label">Icebreaker</p>
+            <p class="ice-question" id="iceQuestion">What's your dream company?</p>
+          </div>
+        </div>
+        <div class="ice-actions">
+          <button class="btn btn-outline sm" onclick="nextIcebreaker()">Next <i class="fa-solid fa-shuffle"></i></button>
+          <button class="btn-icon" onclick="dismissIcebreaker()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <!-- Messages area -->
+      <div class="messages-area" id="messagesArea">
+        <!-- Messages populated by JS -->
+      </div>
+
+      <!-- Typing indicator -->
+      <div class="typing-indicator hidden" id="typingIndicator">
+        <span class="chat-avatar sm" id="typingAvatar">🐼</span>
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+      </div>
+
+      <!-- Message input -->
+      <div class="message-input-bar">
+        <button class="btn-icon" onclick="sendIcebreaker()" title="Send icebreaker"><i class="fa-solid fa-snowflake"></i></button>
+        <div class="input-wrap">
+          <input type="text" id="msgInput" placeholder="Type a message..." 
+            onkeydown="handleMsgKey(event)" oninput="handleTyping()"/>
+        </div>
+        <button class="btn-icon emoji-btn" onclick="toggleEmoji()"><i class="fa-regular fa-face-smile"></i></button>
+        <button class="btn btn-primary sm send-btn" onclick="sendMessage()">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+
+      <!-- Emoji picker (simple) -->
+      <div class="emoji-picker hidden" id="emojiPicker">
+        <span onclick="addEmoji('😂')">😂</span><span onclick="addEmoji('🔥')">🔥</span>
+        <span onclick="addEmoji('👍')">👍</span><span onclick="addEmoji('❤️')">❤️</span>
+        <span onclick="addEmoji('🤔')">🤔</span><span onclick="addEmoji('😎')">😎</span>
+        <span onclick="addEmoji('🚀')">🚀</span><span onclick="addEmoji('💡')">💡</span>
+        <span onclick="addEmoji('🎯')">🎯</span><span onclick="addEmoji('✅')">✅</span>
+        <span onclick="addEmoji('😅')">😅</span><span onclick="addEmoji('🙌')">🙌</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div class="modal-overlay hidden" id="reportModal">
+    <div class="modal">
+      <h3><i class="fa-solid fa-flag" style="color:#ef4444"></i> Report User</h3>
+      <p class="muted">Help us keep CampusConnect safe</p>
+      <div class="report-options">
+        <label class="radio-opt"><input type="radio" name="report" value="harassment"/> Harassment</label>
+        <label class="radio-opt"><input type="radio" name="report" value="spam"/> Spam</label>
+        <label class="radio-opt"><input type="radio" name="report" value="inappropriate"/> Inappropriate content</label>
+        <label class="radio-opt"><input type="radio" name="report" value="other"/> Other</label>
+      </div>
+      <textarea id="reportDetails" placeholder="Additional details (optional)" rows="3"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="toggleReport()">Cancel</button>
+        <button class="btn btn-danger" onclick="submitReport()">Submit Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

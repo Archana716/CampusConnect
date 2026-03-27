@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusConnect – Anonymous Student Network</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="auth-body">
+
+  <!-- Animated background blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <div class="auth-container">
+    <!-- Logo -->
+    <div class="logo-wrap">
+      <div class="logo-icon"><i class="fa-solid fa-user-secret"></i></div>
+      <h1 class="logo-text">CampusConnect</h1>
+      <p class="logo-sub">Connect anonymously. No judgment. Just vibes.</p>
+    </div>
+
+    <!-- Auth Card -->
+    <div class="card auth-card">
+      <h2 class="card-title">Welcome Back</h2>
+      <p class="card-sub">Sign in to find your people</p>
+
+      <!-- Social Login -->
+      <button class="btn btn-social btn-google" onclick="socialLogin('google')">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20"/>
+        Sign in with Google
+      </button>
+      <button class="btn btn-social btn-facebook" onclick="socialLogin('facebook')">
+        <i class="fa-brands fa-facebook" style="color:#1877f2;font-size:20px"></i>
+        Sign in with Facebook
+      </button>
+
+      <div class="divider"><span>or sign in with email</span></div>
+
+      <!-- Email Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <i class="fa-solid fa-envelope input-icon"></i>
+          <input type="email" id="loginEmail" placeholder="College email" required />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="loginPassword" placeholder="Password" required />
+          <i class="fa-solid fa-eye toggle-pw" onclick="togglePw('loginPassword', this)"></i>
+        </div>
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" /> Remember me
+          </label>
+          <a href="#" class="link">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+
+      <p class="switch-text">
+        Don't have an account? <a href="signup.html" class="link">Create one</a>
+      </p>
+    </div>
+
+    <!-- Feature pills -->
+    <div class="feature-pills">
+      <span class="pill">🎯 Interest Matching</span>
+      <span class="pill">💬 Anonymous Chat</span>
+      <span class="pill">❄️ Icebreakers</span>
+      <span class="pill">🛡 Safe Space</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

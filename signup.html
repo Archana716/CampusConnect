@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account – CampusConnect</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="auth-body">
+
+  <div class="bg-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <div class="auth-container wide">
+    <div class="logo-wrap">
+      <div class="logo-icon"><i class="fa-solid fa-user-secret"></i></div>
+      <h1 class="logo-text">CampusConnect</h1>
+      <p class="logo-sub">Set up your anonymous profile</p>
+    </div>
+
+    <!-- Step indicator -->
+    <div class="steps">
+      <div class="step active" id="step-dot-1"><span>1</span><label>Account</label></div>
+      <div class="step-line"></div>
+      <div class="step" id="step-dot-2"><span>2</span><label>Profile</label></div>
+      <div class="step-line"></div>
+      <div class="step" id="step-dot-3"><span>3</span><label>Interests</label></div>
+    </div>
+
+    <div class="card auth-card wide-card">
+
+      <!-- Step 1: Account -->
+      <div class="step-content active" id="step1">
+        <h2 class="card-title">Create Account</h2>
+        <p class="card-sub">Start with your basic details</p>
+
+        <button class="btn btn-social btn-google" onclick="socialLogin('google')">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20"/>
+          Continue with Google
+        </button>
+        <button class="btn btn-social btn-facebook" onclick="socialLogin('facebook')">
+          <i class="fa-brands fa-facebook" style="color:#1877f2;font-size:20px"></i>
+          Continue with Facebook
+        </button>
+
+        <div class="divider"><span>or create with email</span></div>
+
+        <div class="input-group">
+          <i class="fa-solid fa-envelope input-icon"></i>
+          <input type="email" id="regEmail" placeholder="College email (.edu preferred)" />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="regPassword" placeholder="Create password (min 8 chars)" />
+          <i class="fa-solid fa-eye toggle-pw" onclick="togglePw('regPassword', this)"></i>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="regConfirm" placeholder="Confirm password" />
+        </div>
+
+        <button class="btn btn-primary btn-full" onclick="nextStep(1)">Continue <i class="fa-solid fa-arrow-right"></i></button>
+        <p class="switch-text">Already have an account? <a href="index.html" class="link">Sign in</a></p>
+      </div>
+
+      <!-- Step 2: Profile -->
+      <div class="step-content" id="step2">
+        <h2 class="card-title">Your Profile</h2>
+        <p class="card-sub">This stays anonymous — no real name needed</p>
+
+        <div class="avatar-picker">
+          <p class="label-sm">Pick an avatar</p>
+          <div class="avatars">
+            <div class="avatar-opt selected" onclick="selectAvatar(this)" data-val="🦊">🦊</div>
+            <div class="avatar-opt" onclick="selectAvatar(this)" data-val="🐼">🐼</div>
+            <div class="avatar-opt" onclick="selectAvatar(this)" data-val="🦁">🦁</div>
+            <div class="avatar-opt" onclick="selectAvatar(this)" data-val="🐸">🐸</div>
+            <div class="avatar-opt" onclick="selectAvatar(this)" data-val="🦋">🦋</div>
+            <div class="avatar-opt" onclick="selectAvatar(this)" data-val="🐉">🐉</div>
+            <div class="avatar-opt" onclick="selectAvatar(this)" data-val="🦄">🦄</div>
+            <div class="avatar-opt" onclick="selectAvatar(this)" data-val="🐺">🐺</div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <i class="fa-solid fa-graduation-cap input-icon"></i>
+          <select id="regBranch">
+            <option value="">Select your branch</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+            <option>IT</option>
+            <option>AIDS</option>
+            <option>AIML</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-calendar input-icon"></i>
+          <select id="regYear">
+            <option value="">Select year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-building-columns input-icon"></i>
+          <input type="text" id="regCollege" placeholder="College name (optional)" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-outline" onclick="prevStep(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" onclick="nextStep(2)">Continue <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 3: Interests & Skills -->
+      <div class="step-content" id="step3">
+        <h2 class="card-title">Interests & Skills</h2>
+        <p class="card-sub">We'll match you with like-minded students</p>
+
+        <p class="label-sm">Interests (pick up to 5)</p>
+        <div class="tag-grid" id="interestTags">
+          <span class="tag" onclick="toggleTag(this)">💻 Coding</span>
+          <span class="tag" onclick="toggleTag(this)">🎵 Music</span>
+          <span class="tag" onclick="toggleTag(this)">⚽ Sports</span>
+          <span class="tag" onclick="toggleTag(this)">🎨 Design</span>
+          <span class="tag" onclick="toggleTag(this)">📚 Reading</span>
+          <span class="tag" onclick="toggleTag(this)">🎮 Gaming</span>
+          <span class="tag" onclick="toggleTag(this)">🤖 AI/ML</span>
+          <span class="tag" onclick="toggleTag(this)">📸 Photography</span>
+          <span class="tag" onclick="toggleTag(this)">🎭 Drama</span>
+          <span class="tag" onclick="toggleTag(this)">🚀 Startups</span>
+          <span class="tag" onclick="toggleTag(this)">🔬 Research</span>
+          <span class="tag" onclick="toggleTag(this)">✍️ Writing</span>
+        </div>
+
+        <p class="label-sm" style="margin-top:16px">Skills (pick up to 5)</p>
+        <div class="tag-grid" id="skillTags">
+          <span class="tag" onclick="toggleTag(this)">Java</span>
+          <span class="tag" onclick="toggleTag(this)">Python</span>
+          <span class="tag" onclick="toggleTag(this)">JavaScript</span>
+          <span class="tag" onclick="toggleTag(this)">React</span>
+          <span class="tag" onclick="toggleTag(this)">UI/UX</span>
+          <span class="tag" onclick="toggleTag(this)">ML</span>
+          <span class="tag" onclick="toggleTag(this)">DSA</span>
+          <span class="tag" onclick="toggleTag(this)">Flutter</span>
+          <span class="tag" onclick="toggleTag(this)">Node.js</span>
+          <span class="tag" onclick="toggleTag(this)">SQL</span>
+          <span class="tag" onclick="toggleTag(this)">DevOps</span>
+          <span class="tag" onclick="toggleTag(this)">Figma</span>
+        </div>
+
+        <div class="btn-row" style="margin-top:20px">
+          <button class="btn btn-outline" onclick="prevStep(3)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" onclick="completeSignup()">Let's Go 🚀</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
