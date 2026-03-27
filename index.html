@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head> 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>CampusConnect – Anonymous Student Network</title>
@@ -75,6 +75,69 @@
       <span class="pill">🛡 Safe Space</span>
     </div>
   </div>
+
+  <!-- Google Account Picker Modal -->
+  <div class="modal-overlay hidden" id="googleModal">
+    <div class="modal google-modal">
+      <div class="google-modal-header">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="24" alt="Google"/>
+        <span>Sign in with Google</span>
+        <button class="btn-icon" onclick="closeGoogleModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="google-modal-sub">Choose an account to continue to CampusConnect</p>
+      <div class="google-accounts" id="googleAccounts">
+        <!-- Populated by JS -->
+      </div>
+      <div class="google-modal-footer">
+        <button class="btn btn-outline btn-full" onclick="addGoogleAccount()">
+          <i class="fa-solid fa-plus"></i> Use another account
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Facebook Account Picker Modal -->
+  <div class="modal-overlay hidden" id="facebookModal">
+    <div class="modal google-modal">
+      <div class="google-modal-header">
+        <i class="fa-brands fa-facebook" style="color:#1877f2;font-size:24px"></i>
+        <span>Continue with Facebook</span>
+        <button class="btn-icon" onclick="closeFacebookModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="google-modal-sub">Choose an account to continue to CampusConnect</p>
+      <div class="google-accounts" id="facebookAccounts">
+        <!-- Populated by JS -->
+      </div>
+      <div class="google-modal-footer">
+        <button class="btn btn-outline btn-full" onclick="addFacebookAccount()">
+          <i class="fa-solid fa-plus"></i> Log in with another account
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Account Modal -->
+  <div class="modal-overlay hidden" id="addAccountModal">
+    <div class="modal">
+      <h3 id="addAccountTitle">Add Google Account</h3>
+      <p class="card-sub">Enter your account details</p>
+      <div class="input-group">
+        <i class="fa-solid fa-user input-icon"></i>
+        <input type="text" id="addName" placeholder="Your name" />
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-envelope input-icon"></i>
+        <input type="email" id="addEmail" placeholder="Email address" />
+      </div>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn btn-outline" onclick="closeAddAccount()">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmAddAccount()">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"></div>
 
   <script src="app.js"></script>
 </body>
